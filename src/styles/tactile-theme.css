@@ -89,12 +89,21 @@
 }
 .skip-to-content:focus { transform: none; }
 
-.blog-entry img { border-radius: 5px; }
-.blog-entry > a:is(:hover, :focus-visible) h3 {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+:root .sk-paper-card,
+:root .endurance-panel,
+:root .newsletter-section {
+  border-color: var(--sk-edge);
+  background: linear-gradient(145deg, var(--sk-surface-raised), var(--sk-surface));
+  box-shadow: var(--sk-paper-shadow);
 }
+.sk-paper-card {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.sk-paper-card:has(a:hover),
+.sk-paper-card:focus-within {
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+.sk-paper-card img { border-radius: 5px; }
 
 :root input:where([type='email'], [type='text'], [type='search'], [type='url']),
 :root textarea,
@@ -138,8 +147,9 @@ button:disabled { cursor: not-allowed; }
 
 [data-slot='pagination-link'] { min-width: 44px; min-height: 44px; }
 [data-slot='pagination-link'][data-active='true'] {
-  background: var(--muted);
+  background: var(--card);
   border-color: var(--sk-edge);
+  box-shadow: var(--sk-paper-shadow);
 }
 
 /* Same selected Fine silt as Portfolio, with independent Blog discoveries. */
