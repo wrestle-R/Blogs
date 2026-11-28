@@ -1,19 +1,18 @@
-/* Host-owned paper materials, following the Skeuomorphism UI face/base/well
-   language. Existing stickers and the cloud transition keep their own styles. */
+/* Slate palette shared with Portfolio, with blue reserved for accents. */
 :root {
   color-scheme: light;
-  --background: #f0f5f7;
-  --foreground: #203943;
-  --card: #ffffff;
-  --primary: #28667a;
+  --background: #f3f3f4;
+  --foreground: #292c30;
+  --card: #fafafb;
+  --primary: #3c627d;
   --primary-foreground: #ffffff;
-  --muted: #e2ecf0;
-  --muted-foreground: #5a727d;
-  --border: #d5e3e9;
-  --ring: #28667a;
-  --secondary: #e2ecf0;
-  --accent: #deedf3;
-  --accent-foreground: #203943;
+  --muted: #e7e8ea;
+  --muted-foreground: #575d64;
+  --border: #d1d4d8;
+  --ring: #3c627d;
+  --secondary: #e7e8ea;
+  --accent: #e3e7eb;
+  --accent-foreground: #292c30;
   --card-foreground: var(--foreground);
   --secondary-foreground: var(--foreground);
   --popover: var(--card);
@@ -23,34 +22,34 @@
   --destructive-foreground: #fff;
   --sk-surface: var(--card);
   --sk-surface-raised: var(--card);
-  --sk-well: #eaf1f4;
+  --sk-well: #ebedef;
   --sk-edge: var(--border);
   --sk-highlight: #ffffffc7;
-  --sk-base: #dce7ed;
-  --sk-shadow: #18384612;
+  --sk-base: #dfe1e4;
+  --sk-shadow: #00000012;
   --sk-ring: var(--ring);
   --sk-paper-shadow: inset 0 1px 0 var(--sk-highlight), 0 2px 0 var(--sk-base), 0 3px 0 var(--sk-edge), 0 8px 16px -8px var(--sk-shadow);
 }
 [data-theme='dark'] {
   color-scheme: dark;
-  --background: #080a0c;
-  --foreground: #e4eaee;
-  --card: #141719;
-  --primary: #78b5cd;
-  --primary-foreground: #101c24;
-  --muted: #24292d;
-  --muted-foreground: #99a9b4;
-  --border: #2c3237;
-  --ring: #78b5cd;
-  --secondary: #24292d;
-  --accent: #213a46;
-  --accent-foreground: #e4eaee;
+  --background: #17181a;
+  --foreground: #e8e9eb;
+  --card: #202123;
+  --primary: #86acc8;
+  --primary-foreground: #1b232c;
+  --muted: #24272a;
+  --muted-foreground: #a8adb4;
+  --border: #373b40;
+  --ring: #86acc8;
+  --secondary: #24272a;
+  --accent: #29323a;
+  --accent-foreground: #e8e9eb;
   --destructive: #f08c84;
   --destructive-foreground: #241817;
-  --sk-surface-raised: #1a2024;
-  --sk-well: #101519;
+  --sk-surface-raised: #27292c;
+  --sk-well: #1c1d20;
   --sk-highlight: #ffffff12;
-  --sk-base: #040607;
+  --sk-base: #101113;
   --sk-shadow: #00000055;
 }
 
@@ -90,21 +89,12 @@
 }
 .skip-to-content:focus { transform: none; }
 
-:root .sk-paper-card,
-:root .endurance-panel,
-:root .newsletter-section {
-  border-color: var(--sk-edge);
-  background: linear-gradient(145deg, var(--sk-surface-raised), var(--sk-surface));
-  box-shadow: var(--sk-paper-shadow);
+.blog-entry img { border-radius: 5px; }
+.blog-entry > a:is(:hover, :focus-visible) h3 {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.sk-paper-card {
-  transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-.sk-paper-card:has(a:hover),
-.sk-paper-card:focus-within {
-  border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
-}
-.sk-paper-card img { border-radius: 5px; }
 
 :root input:where([type='email'], [type='text'], [type='search'], [type='url']),
 :root textarea,
@@ -148,9 +138,8 @@ button:disabled { cursor: not-allowed; }
 
 [data-slot='pagination-link'] { min-width: 44px; min-height: 44px; }
 [data-slot='pagination-link'][data-active='true'] {
-  background: var(--card);
+  background: var(--muted);
   border-color: var(--sk-edge);
-  box-shadow: var(--sk-paper-shadow);
 }
 
 /* Same selected Fine silt as Portfolio, with independent Blog discoveries. */

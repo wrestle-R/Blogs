@@ -20,8 +20,8 @@ import PageHead from '../components/PageHead.astro';
 
     <div id="loading-section" class="space-y-6" aria-busy="true" aria-label="Loading Spotify activity">
       <!-- Now Playing Skeleton -->
-      <div class="rounded-lg border bg-card overflow-hidden">
-        <div class="p-6 bg-gradient-to-br from-primary/5 to-transparent">
+      <div class="border-t overflow-hidden">
+        <div class="p-6">
           <div class="flex items-center gap-2 mb-4">
             <div class="w-5 h-5 bg-muted animate-pulse rounded"></div>
             <div class="h-6 w-32 bg-muted animate-pulse rounded"></div>
@@ -55,7 +55,7 @@ import PageHead from '../components/PageHead.astro';
       </div>
 
       <!-- Tabs Skeleton -->
-      <div class="rounded-lg border bg-card">
+      <div class="border-t">
         <div class="flex flex-wrap gap-3 items-center justify-between p-4 border-b bg-muted/30">
           <div class="h-6 w-28 bg-muted animate-pulse rounded"></div>
           <div class="flex gap-1 p-1 bg-muted rounded-md">
@@ -154,8 +154,8 @@ import PageHead from '../components/PageHead.astro';
     </div>
 
     <div id="content-section" class="hidden space-y-6">
-      <div id="now-playing-section" class="rounded-lg border bg-card overflow-hidden">
-        <div class="p-6 bg-gradient-to-br from-primary/5 to-transparent">
+      <div id="now-playing-section" class="border-t overflow-hidden">
+        <div class="p-6">
           <h2 id="section-title" class="text-lg font-semibold mb-4 flex items-center gap-2">
             <svg id="section-icon" class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -317,7 +317,7 @@ import PageHead from '../components/PageHead.astro';
       </div>
 
 
-      <div class="rounded-lg border bg-card">
+      <div class="border-t">
         <div class="flex flex-wrap gap-3 items-center justify-between p-4 border-b bg-muted/30">
           <h2 class="text-lg font-semibold">My Music</h2>
           <div class="flex gap-1 p-1 bg-muted rounded-md" role="tablist">

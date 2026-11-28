@@ -21,7 +21,7 @@ const mobilePostStickers = [undefined, 'music', 'about', 'constellation', 'songb
 <Layout class="max-w-4xl">
   <PageHead slot="head" title="Home" />
   
-<section class="rounded-lg border bg-gradient-to-br from-background to-muted/20 relative endurance-panel">
+<section class="relative endurance-panel">
   <a id="now-playing-badge" href="/spotify" class="listening-badge hidden">
     <span class="listening-badge__surface">
       <span id="playing-indicator" class="listening-badge__indicator animate-pulse" hidden></span>
@@ -33,7 +33,7 @@ const mobilePostStickers = [undefined, 'music', 'about', 'constellation', 'songb
     </span>
   </a>
   
-  <div class="endurance-copy flex flex-col space-y-1.5 p-5 sm:p-8">
+  <div class="endurance-copy flex flex-col space-y-1.5 py-5 sm:py-8">
     <div class="endurance-definition">
     <h3 class="text-3xl font-bold leading-none sm:text-4xl"><button type="button" class="endurance-trigger" data-endurance-riff disabled aria-controls="guitar" aria-pressed="false"><span class="endurance-trigger__word">en·dur·ance</span></button></h3>
     <span class="sr-only" role="status" data-endurance-status></span>
@@ -153,8 +153,8 @@ const mobilePostStickers = [undefined, 'music', 'about', 'constellation', 'songb
   @media (max-width: 639px) {
     .endurance-trigger { min-height: 0; }
     .endurance-panel { display: flex; flex-direction: column; }
-    .endurance-copy { order: 0; padding: 20px; }
-    .listening-badge { order: 1; position: static; align-self: flex-start; margin: -6px 20px 14px; max-width: calc(100% - 40px); }
+    .endurance-copy { order: 0; }
+    .listening-badge { order: 1; position: static; align-self: flex-start; margin: -6px 0 14px; max-width: 100%; }
     #guitar { display: none; }
   }
   @media (max-width: 1199px) {
@@ -197,7 +197,7 @@ const mobilePostStickers = [undefined, 'music', 'about', 'constellation', 'songb
 
     <div class="post-list">
       {myBlogs.length > 0 ? (
-        <ul class="flex flex-col gap-y-4">
+        <ul>
           {myBlogs.map((post, index) => (
             <li>
               <BlogCard entry={post} sticker={mobilePostStickers[index]} />

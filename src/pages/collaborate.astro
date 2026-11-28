@@ -21,7 +21,7 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
 
     <div class="grid lg:grid-cols-[1.85fr_1fr] gap-6 items-start">
       <!-- Left: Form (65%) -->
-      <div class="rounded-lg border bg-card">
+      <div class="border-t">
         <div class="p-6">
           <p id="contact-fallback" class="mb-4 text-sm text-muted-foreground">
             {formConfigured ? 'Prefer email?' : 'The form is unavailable right now.'}
@@ -104,9 +104,9 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
         </div>
       </div>
 
-      <!-- Right: Info Cards (35%) -->
+      <!-- Right: Contact information -->
       <div class="space-y-4">
-        <div class="rounded-lg border bg-gradient-to-br from-muted/50 to-muted/20 p-5">
+        <div class="border-t py-5">
           <div class="flex items-start gap-3">
             <div class="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 shrink-0">
               <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,7 +122,7 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
           </div>
         </div>
 
-        <div class="rounded-lg border bg-card p-5">
+        <div class="border-t py-5">
           <div class="flex items-start gap-3">
             <div class="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 shrink-0">
               <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -138,7 +138,7 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
           </div>
         </div>
 
-        <div class="rounded-lg border border-dashed p-4">
+        <div class="border-t py-4">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Interested in?</h3>
