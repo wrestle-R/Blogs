@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css'
+import '@/styles/image-states.css'
 import '@/styles/typography.css'
 import '@/styles/tactile-theme.css'
 import '@/styles/journal.css'
@@ -39,6 +40,10 @@ const hasReadingTools =
     <a class="skip-to-content" href="#main-content">Skip to content</a>
     <script>
       import '@/lib/document-intro'
+      import { installImageStates } from '@/lib/image-states'
+      let disposeImages: (() => void) | undefined
+      document.addEventListener('astro:page-load', () => { disposeImages?.(); disposeImages = installImageStates() })
+      document.addEventListener('astro:before-swap', () => disposeImages?.())
     </script>
     <JournalHeader />
     <StickerNavigation hideTheme masthead />

@@ -39,11 +39,16 @@ const apiBase = import.meta.env.PUBLIC_RUNBLOG_API_BASE_URL || 'https://runny.ru
     form.addEventListener('submit', async (event) => {
       event.preventDefault()
       if (button.disabled || !form.reportValidity()) return
+      const request = new AbortController()
+      const abortRequest = () => request.abort()
+      signal.addEventListener('abort', abortRequest, { once: true })
+      const requestTimeout = setTimeout(abortRequest, 15000)
+      button.setAttribute('aria-busy', 'true')
       button.disabled = true
       label.textContent = 'Sending…'
       status.textContent = 'Adding your email.'
       try {
-        const response = await fetch(`${section.dataset.newsletterApiBase}/api/blogs/newsletter/subscribe`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: input.value, subscribedAt: new Date().toISOString(), source: 'blogs' }), signal })
+        const response = await fetch(`${section.dataset.newsletterApiBase}/api/blogs/newsletter/subscribe`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: input.value, subscribedAt: new Date().toISOString(), source: 'blogs' }), signal: request.signal })
         if (!response.ok) throw new Error('Subscription failed')
         label.textContent = 'Subscribed'
         status.textContent = "You're on the list."
@@ -53,6 +58,9 @@ const apiBase = import.meta.env.PUBLIC_RUNBLOG_API_BASE_URL || 'https://runny.ru
         label.textContent = 'Try again'
         status.textContent = "Couldn't subscribe. Please try again."
       } finally {
+        clearTimeout(requestTimeout)
+        signal.removeEventListener('abort', abortRequest)
+        button.removeAttribute('aria-busy')
         if (!signal.aborted) timer = setTimeout(() => { button.disabled = false; label.textContent = 'Subscribe' }, 2200)
       }
     }, { signal })

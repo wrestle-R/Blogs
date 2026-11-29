@@ -145,22 +145,22 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
               <span id="tag-counter" class="text-xs text-muted-foreground">0/3</span>
             </div>
             <div class="flex flex-wrap gap-2" id="topic-tags">
-              <button type="button" data-topic="blog-ideas" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
+              <button type="button" aria-pressed="false" data-topic="blog-ideas" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
                 Blog Ideas
               </button>
-              <button type="button" data-topic="projects" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
+              <button type="button" aria-pressed="false" data-topic="projects" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
                 Projects
               </button>
-              <button type="button" data-topic="consulting" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
+              <button type="button" aria-pressed="false" data-topic="consulting" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
                 Consulting
               </button>
-              <button type="button" data-topic="open-source" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
+              <button type="button" aria-pressed="false" data-topic="open-source" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
                 Open Source
               </button>
-              <button type="button" data-topic="speaking" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
+              <button type="button" aria-pressed="false" data-topic="speaking" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
                 Speaking
               </button>
-              <button type="button" data-topic="mentorship" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
+              <button type="button" aria-pressed="false" data-topic="mentorship" class="topic-tag px-3 py-1.5 text-xs rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer">
                 Mentorship
               </button>
             </div>
@@ -175,7 +175,6 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
 </Layout>
 
 <script>
-  import emailjs from '@emailjs/browser'
 
   document.addEventListener('astro:page-load', () => {
     
@@ -194,9 +193,8 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
     const templateId = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID
     const publicKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY
 
-    if (!form || !serviceId || !templateId || !publicKey) return
-
-    emailjs.init(publicKey)
+    if (!form || form.dataset.bound) return
+    form.dataset.bound = 'true'
     const statusContent = document.getElementById('status-content')
 
     // Topic tag handling
@@ -228,6 +226,8 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
           tag.classList.remove('bg-muted', 'text-muted-foreground')
           tag.classList.add('bg-primary', 'text-primary-foreground', 'ring-2', 'ring-primary', 'ring-offset-2')
         }
+
+        tag.setAttribute('aria-pressed', String(selectedTopics.has(topic)))
 
         // Update counter
         if (tagCounter) {
@@ -277,6 +277,11 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault()
+      if (submitBtn.disabled) return
+      if (!serviceId || !templateId || !publicKey) {
+        showStatus('error', 'Sending is unavailable.', 'Please email russeldanielpaul@gmail.com directly. Your message is still here.')
+        return
+      }
 
       const formData = new FormData(form)
       const name = formData.get('name') as string
@@ -303,6 +308,8 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
           timeStyle: 'short'
         })
 
+        const { default: emailjs } = await import('@emailjs/browser')
+        emailjs.init(publicKey)
         await emailjs.send(serviceId, templateId, {
           name: name,
           email: email,
@@ -324,6 +331,7 @@ const formConfigured = Boolean(import.meta.env.PUBLIC_EMAILJS_SERVICE_ID &&
         document.querySelectorAll('.topic-tag').forEach(tag => {
           tag.classList.remove('bg-primary', 'text-primary-foreground', 'ring-2', 'ring-primary', 'ring-offset-2', 'opacity-50', 'cursor-not-allowed')
           tag.classList.add('bg-muted', 'text-muted-foreground')
+          tag.setAttribute('aria-pressed', 'false')
           ;(tag as HTMLButtonElement).disabled = false
         })
         if (tagCounter) tagCounter.textContent = '0/3'
