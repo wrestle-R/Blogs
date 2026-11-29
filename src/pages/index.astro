@@ -4,7 +4,6 @@ import StickerAnnouncement from '@/components/StickerAnnouncement.astro'
 import Newsletter from '@/components/Newsletter.astro'
 import PageHead from '@/components/PageHead.astro'
 import PaginationComponent from '@/components/ui/pagination'
-import VirtualGuitar from '@/components/VirtualGuitar.astro'
 import { SITE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { getAllPosts } from '@/lib/data-utils'
@@ -212,60 +211,6 @@ const mobilePostStickers = [
     .listening-badge__time[hidden] {
       display: none;
     }
-    .endurance-trigger {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-      max-width: 100%;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: var(--foreground);
-      font: inherit;
-      letter-spacing: inherit;
-      text-align: left;
-      min-height: 44px;
-      cursor: pointer;
-      transition: color 180ms ease;
-    }
-    .endurance-trigger__word {
-      text-decoration: underline;
-      text-decoration-style: solid;
-      text-decoration-color: color-mix(
-        in srgb,
-        var(--foreground) 40%,
-        transparent
-      );
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 6px;
-    }
-    .endurance-trigger:not(:disabled):is(:hover, :focus-visible),
-    .endurance-trigger[aria-pressed='true'] {
-      color: var(--primary);
-    }
-    .endurance-trigger:not(:disabled):is(:hover, :focus-visible)
-      .endurance-trigger__word,
-    .endurance-trigger[aria-pressed='true'] .endurance-trigger__word {
-      text-decoration-style: solid;
-      text-decoration-color: currentColor;
-    }
-    .endurance-trigger:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 6px;
-      border-radius: 4px;
-    }
-    .endurance-trigger:disabled {
-      cursor: default;
-    }
-    .endurance-trigger:disabled .endurance-trigger__word {
-      text-decoration: none;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .endurance-trigger {
-        transition: none;
-      }
-    }
     @media (min-width: 640px) {
       .listening-badge {
         top: 12px;
@@ -298,9 +243,6 @@ const mobilePostStickers = [
       }
     }
     @media (max-width: 639px) {
-      .endurance-trigger {
-        min-height: 0;
-      }
       .endurance-panel {
         display: flex;
         flex-direction: column;
@@ -315,9 +257,6 @@ const mobilePostStickers = [
         align-self: flex-start;
         margin: -6px 20px 14px;
         max-width: calc(100% - 40px);
-      }
-      #guitar {
-        display: none;
       }
     }
     @media (max-width: 1199px) {
@@ -347,37 +286,6 @@ const mobilePostStickers = [
       animation-play-state: paused;
     }
   </style>
-
-  <section class="journal-latest">
-    <div class="journal-section-heading">
-      <h2>Latest posts</h2><a href="/blog">All posts</a>
-    </div>
-
-    <div class="post-list">
-      {
-        myBlogs.length > 0 ? (
-          <ul class="journal-post-list">
-            {myBlogs.map((post, index) => (
-              <li>
-                <BlogCard entry={post} sticker={mobilePostStickers[index]} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="text-muted-foreground py-8 text-center">
-            I haven't posted anything here yet.
-          </p>
-        )
-      }
-    </div>
-  </section>
-
-  <PaginationComponent
-    currentPage={1}
-    totalPages={totalPages}
-    baseUrl="/blog/"
-    firstPageUrl="/"
-  />
 
   <section
     class="from-background to-muted/20 endurance-panel relative rounded-lg border bg-gradient-to-br"
@@ -412,18 +320,7 @@ const mobilePostStickers = [
 
     <div class="endurance-copy flex flex-col space-y-1.5 p-5 sm:p-8">
       <div class="endurance-definition">
-        <h3 class="text-3xl leading-none font-bold sm:text-4xl">
-          <button
-            type="button"
-            class="endurance-trigger"
-            data-endurance-riff
-            disabled
-            aria-controls="guitar"
-            aria-pressed="false"
-            ><span class="endurance-trigger__word">en·dur·ance</span></button
-          >
-        </h3>
-        <span class="sr-only" role="status" data-endurance-status></span>
+        <h3 class="text-3xl leading-none font-bold sm:text-4xl">en·dur·ance</h3>
         <p class="text-muted-foreground text-sm">
           /ɛnˈdjʊərəns/ • <span class="font-medium">noun</span>
         </p>
@@ -434,8 +331,37 @@ const mobilePostStickers = [
     </div>
   </section>
 
-  <div id="guitar"><VirtualGuitar /></div>
+  <section class="journal-latest">
+    <div class="journal-section-heading">
+      <h2>Latest posts</h2><a href="/blog">All posts</a>
+    </div>
 
-  <StickerAnnouncement inline />
+    <div class="post-list">
+      {
+        myBlogs.length > 0 ? (
+          <ul class="journal-post-list">
+            {myBlogs.map((post, index) => (
+              <li>
+                <BlogCard entry={post} sticker={mobilePostStickers[index]} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-muted-foreground py-8 text-center">
+            I haven't posted anything here yet.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <PaginationComponent
+    currentPage={1}
+    totalPages={totalPages}
+    baseUrl="/blog/"
+    firstPageUrl="/"
+  />
+
+  <StickerAnnouncement />
   <Newsletter variant="default" position="bottom" />
 </Layout>
