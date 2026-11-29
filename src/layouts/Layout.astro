@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils'
 
 import StickerNavigation from '@/components/StickerNavigation.astro'
 import JournalHeader from '@/components/JournalHeader.astro'
+import BlogPond from '@/components/pond/BlogPond.astro'
 interface Props {
   class?: string
   compact?: boolean
@@ -33,6 +34,7 @@ const hasReadingTools =
     class="journal-site relative flex h-fit min-h-screen flex-col gap-y-6 font-sans"
   >
     <div class="blog-silt-background" aria-hidden="true"></div>
+    <BlogPond />
     <a class="skip-to-content" href="#main-content">Skip to content</a>
     <script>
       import '@/lib/document-intro'

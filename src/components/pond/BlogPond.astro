@@ -1,0 +1,39 @@
+---
+import './blog-pond.css'
+---
+
+<div class="portfolio-pond" aria-hidden="true">
+  <canvas class="pond-water"></canvas>
+  {[0, 1].map(() => <span class="pond-swimmer"><canvas class="pond-fish"></canvas></span>)}
+</div>
+
+<script>
+  import { createPondScene } from './pond-scene.js'
+
+  let currentRoot: HTMLElement | null = null
+  let cleanup = () => {}
+
+  function mountPond() {
+    const root = document.querySelector<HTMLElement>('.portfolio-pond')
+    if (root === currentRoot) return
+    cleanup()
+    currentRoot = root
+    if (!root) return
+    let disposed = false
+    let scene: ReturnType<typeof createPondScene> | undefined
+    const image = new Image()
+    image.src = '/pond/claude-koi.png'
+    void image.decode().then(() => {
+      if (!disposed) scene = createPondScene(root, image)
+    }).catch(() => { /* Keep the static dots when artwork is unavailable. */ })
+    cleanup = () => {
+      disposed = true
+      scene?.destroy()
+      currentRoot = null
+    }
+  }
+
+  document.addEventListener('astro:page-load', mountPond)
+  document.addEventListener('astro:before-swap', () => cleanup())
+  mountPond()
+</script>
