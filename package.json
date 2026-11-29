@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "prettier": "prettier --write **/*.{ts,tsx,css,astro} --ignore-path .gitignore",
     "postinstall": "patch-package",
-    "prebuild": "node scripts/build-guitar-textures.mjs"
+    "prebuild": "node scripts/build-guitar-textures.mjs",
+    "test:intro": "npm run build && node --test tests/browser/intro-startup.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
@@ -57,6 +58,7 @@
     "typescript": "^5.8.3"
   },
   "devDependencies": {
+    "playwright": "1.62.1",
     "prettier": "^3.5.1",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-astro-organize-imports": "^0.4.11",

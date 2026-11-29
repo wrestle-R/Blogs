@@ -39,7 +39,10 @@ const nameMarkup = ['russel ', 'daniel ', 'paul']
     const intro = document.querySelector<HTMLElement>('[data-journal-intro]')
     const logo = document.querySelector<HTMLElement>('.journal-mark')
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    if (!intro || !logo || motion.matches) return
+    if (!intro || !logo || motion.matches) {
+      document.documentElement.removeAttribute('data-journal-intro-pending')
+      return
+    }
     const controller = new AbortController()
     const { signal } = controller
     const body = document.body
@@ -62,6 +65,7 @@ const nameMarkup = ['russel ', 'daniel ', 'paul']
     const finish = () => {
       timers.forEach(clearTimeout)
       controller.abort()
+      root.removeAttribute('data-journal-intro-pending')
       intro.hidden = true
       delete body.dataset.refresh
       body.style.overflow = oldOverflow
@@ -87,25 +91,33 @@ const nameMarkup = ['russel ', 'daniel ', 'paul']
       },
       { signal },
     )
-    body.style.overflow = 'hidden'
-    root.style.overflow = 'hidden'
-    body.dataset.refresh = 'loading'
-    targets.forEach((node) => {
-      node.inert = true
-    })
-    intro.hidden = false
-    timers.push(
-      setTimeout(() => {
-        intro.dataset.phase = 'rising'
-      }, 1050),
-    )
-    timers.push(
-      setTimeout(() => {
-        intro.dataset.phase = 'revealing'
-        body.dataset.refresh = 'revealing'
-      }, 1500),
-    )
-    timers.push(setTimeout(finish, 3100))
+    let started = false
+    const begin = () => {
+      if (started || signal.aborted || document.hidden) return
+      started = true
+      body.style.overflow = 'hidden'
+      root.style.overflow = 'hidden'
+      body.dataset.refresh = 'loading'
+      targets.forEach((node) => {
+        node.inert = true
+      })
+      intro.hidden = false
+      root.removeAttribute('data-journal-intro-pending')
+      timers.push(
+        setTimeout(() => {
+          intro.dataset.phase = 'rising'
+        }, 1050),
+      )
+      timers.push(
+        setTimeout(() => {
+          intro.dataset.phase = 'revealing'
+          body.dataset.refresh = 'revealing'
+        }, 1500),
+      )
+      timers.push(setTimeout(finish, 3100))
+    }
+    document.addEventListener('visibilitychange', begin, { signal })
+    begin()
     cleanup = finish
   })
   document.addEventListener('astro:before-swap', () => cleanup())
