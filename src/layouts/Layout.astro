@@ -3,6 +3,7 @@ import '@/styles/global.css'
 import '@/styles/typography.css'
 import '@/styles/tactile-theme.css'
 import '@/styles/journal.css'
+import '@/styles/journal-pages.css'
 import Footer from '@/components/Footer.astro'
 import Head from '@/components/Head.astro'
 import { SITE } from '@/consts'
@@ -51,6 +52,7 @@ const hasReadingTools =
       class={cn(
         'w-full mx-auto flex flex-col gap-y-6 px-4',
         !compact && 'grow',
+        Astro.url.pathname !== '/' && 'journal-content-page',
         className,
       )}
     >

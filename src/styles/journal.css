@@ -100,7 +100,7 @@ body.journal-site:has(main) {
   gap: 0;
   margin-right: auto;
   font:
-    600 27px/1 Caveat,
+    600 24px/normal Caveat,
     cursive;
   color: var(--foreground);
   text-decoration: none;
@@ -108,6 +108,9 @@ body.journal-site:has(main) {
   align-items: center;
 }
 .journal-mark > span {
+  font-weight: 400;
+}
+.journal-mark > span:last-child {
   color: var(--primary);
 }
 .journal-mark small {
@@ -333,10 +336,9 @@ body.journal-site:has(main) {
   margin: 24px 0;
 }
 .journal-site .endurance-panel {
-  margin: 24px 0 0;
-  padding: 24px 0 0;
+  margin: 0;
+  padding: 0;
   border: 0;
-  border-top: 1px dashed var(--border);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -344,7 +346,7 @@ body.journal-site:has(main) {
 .journal-site .endurance-copy {
   padding: 0;
 }
-.journal-site .endurance-copy h2 {
+.journal-site .endurance-copy h1 {
   margin: 0;
   font:
     600 28px/1.2 Caveat,
@@ -504,7 +506,7 @@ body.journal-site:has(main) {
     gap: 12px;
   }
   .journal-mark {
-    font-size: 25px;
+    font-size: 24px;
   }
   .journal-mark small,
   .journal-desktop-link {

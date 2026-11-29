@@ -1,6 +1,5 @@
 /* The refresh is an automatic page entrance, not a separate welcome screen. */
 .portfolio-intro {
-  visibility: visible;
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -80,6 +79,15 @@
 .portfolio-intro[data-phase='revealing'] .portfolio-intro__mark {
   opacity: 1;
 }
+.portfolio-intro[data-phase='rising'] .portfolio-intro__name,
+.portfolio-intro[data-phase='revealing'] .portfolio-intro__name {
+  top: var(--landing-y);
+  left: var(--landing-x);
+}
+.portfolio-intro[data-phase='revealing'] .portfolio-intro__backdrop {
+  opacity: 0;
+}
+
 @keyframes refresh-name-letter {
   from {
     opacity: 0;
@@ -127,6 +135,29 @@
   }
 }
 
+/* Match the Portfolio overlay even inside the journal's typography reset. */
+.journal-site .portfolio-intro {
+  visibility: visible;
+}
+.journal-site .portfolio-intro__name {
+  letter-spacing: -0.035em;
+}
+.journal-site
+  .portfolio-intro
+  :is(
+    .portfolio-intro__full-name,
+    .portfolio-intro__word,
+    .portfolio-intro__tail,
+    .portfolio-intro__letter
+  ) {
+  letter-spacing: inherit;
+}
+.portfolio-intro[hidden] {
+  display: none;
+}
+.portfolio-intro__mark .nb-cursor {
+  color: var(--primary);
+}
 .journal-site[data-refresh] .journal-mark {
   visibility: hidden;
 }
@@ -136,20 +167,21 @@
 .journal-site[data-refresh='revealing'] .journal-header {
   animation: refresh-page-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
 }
-.journal-site[data-refresh='revealing'] .journal-intro > :is(h1, p) {
+.journal-site[data-refresh='revealing'] .listening-badge {
+  animation: refresh-page-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both;
+}
+.journal-site[data-refresh='revealing'] .endurance-definition > :nth-child(1) {
   animation: refresh-line-in 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 0.16s both;
 }
-.journal-site[data-refresh='revealing']
-  :is(
-    .endurance-panel,
-    .journal-latest,
-    .blog-sticker-navigation,
-    .site-footer
-  ) {
-  animation: refresh-page-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.38s both;
+.journal-site[data-refresh='revealing'] .endurance-definition > :nth-child(2) {
+  animation: refresh-line-in 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 0.21s both;
 }
-.portfolio-intro__mark .nb-cursor {
-  color: var(--primary);
+.journal-site[data-refresh='revealing'] .endurance-definition > :nth-child(3) {
+  animation: refresh-line-in 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 0.26s both;
+}
+.journal-site[data-refresh='revealing']
+  :is(.journal-latest, .blog-sticker-navigation, .site-footer) {
+  animation: refresh-page-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both;
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-intro {
@@ -165,22 +197,9 @@
   }
 }
 
-.portfolio-intro[hidden] {
-  display: none;
+.journal-site .portfolio-intro {
+  word-spacing: normal;
 }
-.portfolio-intro[data-phase='rising'] .portfolio-intro__name,
-.portfolio-intro[data-phase='revealing'] .portfolio-intro__name {
-  top: var(--landing-y);
-  left: var(--landing-x);
-}
-.portfolio-intro[data-phase='revealing'] .portfolio-intro__backdrop {
-  opacity: 0;
-}
-.portfolio-intro__mark {
-  font-size: 27px;
-}
-@media (max-width: 640px) {
-  .portfolio-intro__mark {
-    font-size: 25px;
-  }
+.journal-site .portfolio-intro__mark {
+  letter-spacing: normal;
 }

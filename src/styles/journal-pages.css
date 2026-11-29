@@ -1,0 +1,78 @@
+/* The homepage's typography and surfaces apply to every journal route. */
+.journal-site #main-content.journal-content-page {
+  gap: 24px;
+}
+.journal-site .journal-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.journal-site .journal-page-heading {
+  margin: 0 0 28px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.journal-site #main-content.journal-content-page h1,
+.journal-site .blog-post-grid h1[data-return-home-heading] {
+  font:
+    600 28px/1.2 Caveat,
+    cursive;
+  letter-spacing: 0;
+  word-spacing: normal;
+  color: var(--foreground);
+  background: none;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  text-align: left;
+  margin: 0 0 16px;
+}
+.journal-site .journal-page-heading p {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  font:
+    14px/1.7 Inter,
+    Arial,
+    sans-serif;
+}
+.journal-site
+  #main-content
+  :is(.about-section, .journal-page, .quiz-heading, .quiz-intro-copy)
+  h2 {
+  font:
+    600 28px/1.2 Caveat,
+    cursive;
+  letter-spacing: 0;
+}
+.journal-site .about-page p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.journal-site .journal-page [class*='bg-gradient-'] {
+  background-image: none;
+}
+.journal-site .journal-page .bg-card,
+.journal-site #main-content .sk-paper-card {
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: none;
+}
+.journal-site
+  .journal-page
+  :is(.shadow-sm, .shadow-md, .hover\:shadow-md:hover) {
+  box-shadow: none;
+}
+.journal-site .journal-content-page > h1 {
+  margin-bottom: 0;
+}
+@media (max-width: 640px) {
+  .journal-site .journal-page-heading {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+  }
+  .journal-site .journal-page-heading p,
+  .journal-site .about-page p {
+    font-size: 13px;
+  }
+}

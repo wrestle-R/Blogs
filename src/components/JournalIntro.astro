@@ -1,5 +1,18 @@
 ---
 import '@/styles/journal-intro.css'
+
+// Keep the letter markup adjacent, as in Portfolio's React intro.
+const nameMarkup = ['russel ', 'daniel ', 'paul']
+  .map((word, wordIndex) => {
+    const letter = (text: string, index: number) =>
+      `<span class="portfolio-intro__letter" style="--letter-delay:${(wordIndex * 7 + index) * 36}ms">${text === ' ' ? '&nbsp;' : text}</span>`
+    return `<span class="portfolio-intro__word">${letter(word[0], 0)}<span class="portfolio-intro__tail">${word
+      .slice(1)
+      .split('')
+      .map((text, index) => letter(text, index + 1))
+      .join('')}</span></span>`
+  })
+  .join('')
 ---
 
 <div
@@ -11,33 +24,7 @@ import '@/styles/journal-intro.css'
 >
   <div class="portfolio-intro__backdrop"></div>
   <span class="portfolio-intro__name">
-    <span class="portfolio-intro__full-name">
-      {
-        ['russel ', 'daniel ', 'paul'].map((word, wordIndex) => (
-          <span class="portfolio-intro__word">
-            <span
-              class="portfolio-intro__letter"
-              style={`--letter-delay:${wordIndex * 7 * 36}ms`}
-            >
-              {word[0]}
-            </span>
-            <span class="portfolio-intro__tail">
-              {word
-                .slice(1)
-                .split('')
-                .map((letter, index) => (
-                  <span
-                    class="portfolio-intro__letter"
-                    style={`--letter-delay:${(wordIndex * 7 + index + 1) * 36}ms`}
-                  >
-                    {letter === ' ' ? '\u00a0' : letter}
-                  </span>
-                ))}
-            </span>
-          </span>
-        ))
-      }
-    </span>
+    <span class="portfolio-intro__full-name" set:html={nameMarkup} />
     <span class="portfolio-intro__mark"
       >r<span>dp</span><span class="nb-cursor">_</span></span
     >
@@ -45,17 +32,17 @@ import '@/styles/journal-intro.css'
 </div>
 
 <script>
-  let played = false
   let cleanup = () => {}
   document.addEventListener('astro:page-load', () => {
     const intro = document.querySelector<HTMLElement>('[data-journal-intro]')
     const logo = document.querySelector<HTMLElement>('.journal-mark')
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    if (played || !intro || !logo || motion.matches) return
-    played = true
+    if (!intro || !logo || motion.matches) return
     const controller = new AbortController()
     const { signal } = controller
     const body = document.body
+    const root = document.documentElement
+    const oldRootOverflow = root.style.overflow
     const oldOverflow = body.style.overflow
     const targets = Array.from(body.children).filter(
       (node): node is HTMLElement =>
@@ -67,10 +54,7 @@ import '@/styles/journal-intro.css'
     const locate = () => {
       if (signal.aborted) return
       const rect = logo.getBoundingClientRect()
-      intro.style.setProperty(
-        '--landing-x',
-        `${rect.left + (intro.querySelector<HTMLElement>('.portfolio-intro__mark')?.getBoundingClientRect().width ?? rect.width) / 2}px`,
-      )
+      intro.style.setProperty('--landing-x', `${rect.left + rect.width / 2}px`)
       intro.style.setProperty('--landing-y', `${rect.top + rect.height / 2}px`)
     }
     const finish = () => {
@@ -79,6 +63,7 @@ import '@/styles/journal-intro.css'
       intro.hidden = true
       delete body.dataset.refresh
       body.style.overflow = oldOverflow
+      root.style.overflow = oldRootOverflow
       targets.forEach((node, index) => {
         node.inert = inertStates[index]
       })
@@ -101,6 +86,7 @@ import '@/styles/journal-intro.css'
       { signal },
     )
     body.style.overflow = 'hidden'
+    root.style.overflow = 'hidden'
     body.dataset.refresh = 'loading'
     targets.forEach((node) => {
       node.inert = true
