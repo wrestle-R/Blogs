@@ -1,5 +1,6 @@
 ---
 import BlogCard from '@/components/BlogCard.astro'
+import JournalIntro from '@/components/JournalIntro.astro'
 import StickerAnnouncement from '@/components/StickerAnnouncement.astro'
 import Newsletter from '@/components/Newsletter.astro'
 import PageHead from '@/components/PageHead.astro'
@@ -27,6 +28,7 @@ const mobilePostStickers = [
 
 <Layout class="max-w-4xl">
   <PageHead slot="head" title="Journal" />
+  <JournalIntro />
   <header class="journal-intro">
     <span class="journal-eyebrow">RUSSEL DANIEL PAUL / JOURNAL</span>
     <span
@@ -35,6 +37,48 @@ const mobilePostStickers = [
       aria-hidden="true"></span>
     <h1>Things I write down</h1>
     <p>Code, life, and whatever I end up writing about.</p>
+    <section class="endurance-panel" aria-labelledby="endurance-title">
+      <a id="now-playing-badge" href="/spotify" class="listening-badge hidden">
+        <span class="listening-badge__surface">
+          <span
+            id="playing-indicator"
+            class="listening-badge__indicator animate-pulse"
+            hidden></span>
+          <svg
+            id="badge-icon"
+            class="listening-badge__icon"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
+            ></path>
+          </svg>
+          <span class="listening-badge__song"
+            ><span id="now-playing-text">Now playing</span></span
+          >
+          <span id="now-playing-time" class="listening-badge__time" hidden
+          ></span>
+        </span>
+      </a>
+
+      <div class="endurance-copy">
+        <div class="endurance-definition">
+          <h2 id="endurance-title">en·dur·ance</h2>
+          <p class="text-muted-foreground text-sm">
+            /ɛnˈdjʊərəns/ • <span class="font-medium">noun</span>
+          </p>
+          <p class="text-muted-foreground">
+            the ability to keep going when you're tired and would rather stop.
+          </p>
+        </div>
+      </div>
+    </section>
   </header>
 
   <script>
@@ -137,14 +181,12 @@ const mobilePostStickers = [
 
   <style>
     .listening-badge {
-      position: absolute;
-      top: 8px;
-      right: 10px;
-      z-index: 10;
+      position: relative;
+      margin: 0 0 16px;
       display: flex;
       align-items: center;
       width: max-content;
-      max-width: calc(100% - 20px);
+      max-width: 100%;
       min-height: 44px;
       color: var(--primary);
       text-decoration: none;
@@ -213,9 +255,7 @@ const mobilePostStickers = [
     }
     @media (min-width: 640px) {
       .listening-badge {
-        top: 12px;
-        right: 16px;
-        max-width: calc(100% - 32px);
+        max-width: 100%;
       }
       .listening-badge__surface {
         height: 40px;
@@ -242,31 +282,6 @@ const mobilePostStickers = [
         animation: none !important;
       }
     }
-    @media (max-width: 639px) {
-      .endurance-panel {
-        display: flex;
-        flex-direction: column;
-      }
-      .endurance-copy {
-        order: 0;
-        padding: 20px;
-      }
-      .listening-badge {
-        order: 1;
-        position: static;
-        align-self: flex-start;
-        margin: -6px 20px 14px;
-        max-width: calc(100% - 40px);
-      }
-    }
-    @media (max-width: 1199px) {
-      .endurance-copy {
-        display: flow-root;
-      }
-      .endurance-copy h3 {
-        font-size: clamp(1.25rem, 5.8vw, 2rem);
-      }
-    }
     /* Scrolling animation for long song names */
     .scrolling-text {
       animation: scroll-text 15s linear infinite;
@@ -286,50 +301,6 @@ const mobilePostStickers = [
       animation-play-state: paused;
     }
   </style>
-
-  <section
-    class="from-background to-muted/20 endurance-panel relative rounded-lg border bg-gradient-to-br"
-  >
-    <a id="now-playing-badge" href="/spotify" class="listening-badge hidden">
-      <span class="listening-badge__surface">
-        <span
-          id="playing-indicator"
-          class="listening-badge__indicator animate-pulse"
-          hidden></span>
-        <svg
-          id="badge-icon"
-          class="listening-badge__icon"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
-          ></path>
-        </svg>
-        <span class="listening-badge__song"
-          ><span id="now-playing-text">Now playing</span></span
-        >
-        <span id="now-playing-time" class="listening-badge__time" hidden></span>
-      </span>
-    </a>
-
-    <div class="endurance-copy flex flex-col space-y-1.5 p-5 sm:p-8">
-      <div class="endurance-definition">
-        <h3 class="text-3xl leading-none font-bold sm:text-4xl">en·dur·ance</h3>
-        <p class="text-muted-foreground text-sm">
-          /ɛnˈdjʊərəns/ • <span class="font-medium">noun</span>
-        </p>
-        <p class="text-muted-foreground">
-          the ability to keep going when you're tired and would rather stop.
-        </p>
-      </div>
-    </div>
-  </section>
 
   <section class="journal-latest">
     <div class="journal-section-heading">

@@ -23,38 +23,6 @@ const pathname = Astro.url.pathname
       aria-current={pathname === '/about' ? 'page' : undefined}>about</a
     >
     <a href={portfolio} target="_blank" rel="noopener noreferrer">portfolio</a>
-    <details class="journal-more">
-      <summary>more</summary>
-      <div class="journal-menu">
-        <a href="/about">About me</a><a href="/spotify">Listening corner</a><a
-          href="/songs">Songbook</a
-        ><a href="/guitar">Guitar room</a>
-        <a
-          href="https://minecraft.russel.is-a.dev"
-          target="_blank"
-          rel="noopener noreferrer">Minecraft</a
-        ><a href="/wallpapers">Wallpapers</a><a href="/rss.xml">RSS feed</a>
-      </div>
-    </details>
   </nav>
   <ThemeToggle />
 </header>
-<script>
-  document.addEventListener('click', (event) => {
-    document
-      .querySelectorAll<HTMLDetailsElement>('.journal-more[open]')
-      .forEach((menu) => {
-        if (event.target instanceof Node && !menu.contains(event.target))
-          menu.open = false
-      })
-  })
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape')
-      document
-        .querySelectorAll<HTMLDetailsElement>('.journal-more[open]')
-        .forEach((menu) => {
-          menu.open = false
-          menu.querySelector('summary')?.focus()
-        })
-  })
-</script>

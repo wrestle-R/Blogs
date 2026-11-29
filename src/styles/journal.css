@@ -121,8 +121,7 @@ body.journal-site:has(main) {
   gap: 18px;
   font: 11px var(--font-mono);
 }
-.journal-header nav > a,
-.journal-more > summary {
+.journal-header nav > a {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -130,44 +129,8 @@ body.journal-site:has(main) {
   text-decoration: none;
   cursor: pointer;
 }
-.journal-header nav > a:is(:hover, [aria-current]),
-.journal-more > summary:hover {
+.journal-header nav > a:is(:hover, [aria-current]) {
   color: var(--foreground);
-}
-.journal-more {
-  position: relative;
-}
-.journal-more > summary {
-  list-style: none;
-}
-.journal-more > summary::-webkit-details-marker {
-  display: none;
-}
-.journal-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  min-width: 180px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--card);
-  box-shadow: 0 8px 24px #0002;
-}
-.journal-menu a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: 5px;
-  color: var(--foreground);
-  font:
-    12px Inter,
-    sans-serif;
-  text-decoration: none;
-}
-.journal-menu a:hover {
-  background: var(--muted);
 }
 .journal-site .journal-theme {
   position: relative;
@@ -215,9 +178,9 @@ body.journal-site:has(main) {
   gap: 0;
 }
 .journal-intro {
-  padding: 10px 0 36px;
+  padding: 10px 0 32px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 .journal-eyebrow {
   display: block;
@@ -370,19 +333,25 @@ body.journal-site:has(main) {
   margin: 24px 0;
 }
 .journal-site .endurance-panel {
-  margin: 48px 0 0;
-  border: 1px dashed var(--border);
-  border-radius: 10px;
-  background: var(--card);
+  margin: 24px 0 0;
+  padding: 24px 0 0;
+  border: 0;
+  border-top: 1px dashed var(--border);
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
 }
 .journal-site .endurance-copy {
-  padding: 22px !important;
+  padding: 0;
 }
-.journal-site .endurance-copy h3 {
+.journal-site .endurance-copy h2 {
+  margin: 0;
   font:
     600 28px/1.2 Caveat,
     cursive;
+}
+.journal-site .endurance-definition p {
+  margin-bottom: 0;
 }
 .journal-site #guitar {
   margin: 14px 0 26px;

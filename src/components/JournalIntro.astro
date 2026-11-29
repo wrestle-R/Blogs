@@ -1,0 +1,124 @@
+---
+import '@/styles/journal-intro.css'
+---
+
+<div
+  class="portfolio-intro"
+  data-journal-intro
+  data-phase="name"
+  aria-hidden="true"
+  hidden
+>
+  <div class="portfolio-intro__backdrop"></div>
+  <span class="portfolio-intro__name">
+    <span class="portfolio-intro__full-name">
+      {
+        ['russel ', 'daniel ', 'paul'].map((word, wordIndex) => (
+          <span class="portfolio-intro__word">
+            <span
+              class="portfolio-intro__letter"
+              style={`--letter-delay:${wordIndex * 7 * 36}ms`}
+            >
+              {word[0]}
+            </span>
+            <span class="portfolio-intro__tail">
+              {word
+                .slice(1)
+                .split('')
+                .map((letter, index) => (
+                  <span
+                    class="portfolio-intro__letter"
+                    style={`--letter-delay:${(wordIndex * 7 + index + 1) * 36}ms`}
+                  >
+                    {letter === ' ' ? '\u00a0' : letter}
+                  </span>
+                ))}
+            </span>
+          </span>
+        ))
+      }
+    </span>
+    <span class="portfolio-intro__mark"
+      >r<span>dp</span><span class="nb-cursor">_</span></span
+    >
+  </span>
+</div>
+
+<script>
+  let played = false
+  let cleanup = () => {}
+  document.addEventListener('astro:page-load', () => {
+    const intro = document.querySelector<HTMLElement>('[data-journal-intro]')
+    const logo = document.querySelector<HTMLElement>('.journal-mark')
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    if (played || !intro || !logo || motion.matches) return
+    played = true
+    const controller = new AbortController()
+    const { signal } = controller
+    const body = document.body
+    const oldOverflow = body.style.overflow
+    const targets = Array.from(body.children).filter(
+      (node): node is HTMLElement =>
+        node instanceof HTMLElement &&
+        node.matches('header, nav, main, footer'),
+    )
+    const inertStates = targets.map((node) => node.inert)
+    const timers: ReturnType<typeof setTimeout>[] = []
+    const locate = () => {
+      if (signal.aborted) return
+      const rect = logo.getBoundingClientRect()
+      intro.style.setProperty(
+        '--landing-x',
+        `${rect.left + (intro.querySelector<HTMLElement>('.portfolio-intro__mark')?.getBoundingClientRect().width ?? rect.width) / 2}px`,
+      )
+      intro.style.setProperty('--landing-y', `${rect.top + rect.height / 2}px`)
+    }
+    const finish = () => {
+      timers.forEach(clearTimeout)
+      controller.abort()
+      intro.hidden = true
+      delete body.dataset.refresh
+      body.style.overflow = oldOverflow
+      targets.forEach((node, index) => {
+        node.inert = inertStates[index]
+      })
+    }
+    locate()
+    void document.fonts.ready.then(locate)
+    window.addEventListener('resize', locate, { signal })
+    window.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape') finish()
+      },
+      { signal },
+    )
+    motion.addEventListener(
+      'change',
+      () => {
+        if (motion.matches) finish()
+      },
+      { signal },
+    )
+    body.style.overflow = 'hidden'
+    body.dataset.refresh = 'loading'
+    targets.forEach((node) => {
+      node.inert = true
+    })
+    intro.hidden = false
+    timers.push(
+      setTimeout(() => {
+        intro.dataset.phase = 'rising'
+      }, 1050),
+    )
+    timers.push(
+      setTimeout(() => {
+        intro.dataset.phase = 'revealing'
+        body.dataset.refresh = 'revealing'
+      }, 1500),
+    )
+    timers.push(setTimeout(finish, 3100))
+    cleanup = finish
+  })
+  document.addEventListener('astro:before-swap', () => cleanup())
+</script>
