@@ -13,11 +13,6 @@ const pathname = Astro.url.pathname
   >
   <nav aria-label="Main navigation">
     <a
-      href="/blog"
-      aria-current={pathname.startsWith('/blog') ? 'page' : undefined}
-      >archive</a
-    >
-    <a
       class="journal-desktop-link"
       href="/about"
       aria-current={pathname === '/about' ? 'page' : undefined}>about</a

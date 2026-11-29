@@ -28,7 +28,7 @@ for(const width of [390,1440])for(const colorScheme of ['light','dark']){
    await page.waitForSelector('[data-journal-intro]:not([hidden])');await page.keyboard.press('Escape');
    await page.waitForSelector('[data-journal-intro]:not([hidden])',{state:'detached'});
    const timeOrigin=await page.evaluate(()=>performance.timeOrigin);
-   await page.locator('.journal-header a[href="/blog"]').click();await page.waitForURL('**/blog');
+   await page.locator('.journal-section-heading a[href="/blog"]').click();await page.waitForURL('**/blog');
    await page.locator('.journal-mark').click();await page.waitForURL(site.base+'/');
    await page.waitForSelector('.endurance-definition');
    assert.equal(await page.evaluate(()=>performance.timeOrigin),timeOrigin);
