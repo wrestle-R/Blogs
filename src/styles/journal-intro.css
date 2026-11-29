@@ -18,7 +18,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 14px;
+  font-size: 15.4px;
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.035em;
@@ -57,7 +57,7 @@
   display: flex;
   align-items: baseline;
   font:
-    600 24px Caveat,
+    600 26.4px Caveat,
     cursive;
   white-space: nowrap;
   opacity: 0;
@@ -131,7 +131,7 @@
 }
 @media (max-width: 620px) {
   .portfolio-intro__name {
-    font-size: 13px;
+    font-size: 14.3px;
   }
 }
 
