@@ -152,18 +152,15 @@ button:disabled { cursor: not-allowed; }
   box-shadow: var(--sk-paper-shadow);
 }
 
-/* Same selected Fine silt as Portfolio, with independent Blog discoveries. */
+/* Shared dotted canvas, matching the current Portfolio. */
 body { isolation: isolate; background-color: var(--background); }
 .blog-silt-background {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   opacity: 1;
   transition: opacity 900ms ease;
-  background-image: url('/textures/fine-silt-light.png');
+  background-image: radial-gradient(var(--grid) .8px, transparent .8px);
   background-repeat: repeat;
-  background-size: 384px 384px;
-}
-:root[data-theme='dark'] .blog-silt-background {
-  background-image: url('/textures/fine-silt-dark.png');
+  background-size: 24px 24px;
 }
 @media print {
   .blog-silt-background { display: none; }

@@ -1,9 +1,25 @@
 ---
-import CloudThemeIcon from './CloudThemeIcon.astro'
-interface Props { sticker?: boolean }
+import { Icon } from 'astro-icon/components'
+interface Props {
+  sticker?: boolean
+}
 ---
-<button id="theme-toggle" type="button" class="theme-switch" data-theme-switch role="switch" aria-checked="true" aria-label="Light mode" title="Turn the lights off">
-  <CloudThemeIcon />
+
+<button
+  id="theme-toggle"
+  type="button"
+  class="theme-switch journal-theme"
+  data-theme-switch
+  role="switch"
+  aria-checked="true"
+  aria-label="Light mode"
+  title="Turn the lights off"
+>
+  <Icon name="lucide:sun" class="journal-sun" aria-hidden="true" /><Icon
+    name="lucide:moon"
+    class="journal-moon"
+    aria-hidden="true"
+  />
 </button>
 
 <script>
@@ -11,16 +27,27 @@ interface Props { sticker?: boolean }
   const THEME_KEY = 'theme'
   let nextRevealDirection = 'expand'
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-  let hasThemeOverride = /(?:^|;\s*)theme=(?:dark|light)(?:;|$)/.test(document.cookie)
+  let hasThemeOverride = /(?:^|;\s*)theme=(?:dark|light)(?:;|$)/.test(
+    document.cookie,
+  )
   try {
-    hasThemeOverride ||= ['dark', 'light'].includes(localStorage.getItem(THEME_KEY))
-  } catch { /* Storage is optional. */ }
+    hasThemeOverride ||= ['dark', 'light'].includes(
+      localStorage.getItem(THEME_KEY),
+    )
+  } catch {
+    /* Storage is optional. */
+  }
   let currentTheme = document.documentElement.dataset.theme
 
   function getCookieDomain() {
     const host = window.location.hostname
-    if (!host || host === 'localhost' || host === '127.0.0.1' || host === '::1') return ''
-    if (host === 'russeldanielpaul.is-a.dev' || host.endsWith('.russeldanielpaul.is-a.dev')) return '.russeldanielpaul.is-a.dev'
+    if (!host || host === 'localhost' || host === '127.0.0.1' || host === '::1')
+      return ''
+    if (
+      host === 'russeldanielpaul.is-a.dev' ||
+      host.endsWith('.russeldanielpaul.is-a.dev')
+    )
+      return '.russeldanielpaul.is-a.dev'
     return ''
   }
 
@@ -36,13 +63,26 @@ interface Props { sticker?: boolean }
     document.documentElement.setAttribute('data-theme', theme)
     if (save) {
       hasThemeOverride = true
-      try { localStorage.setItem(THEME_KEY, theme) } catch { /* Optional persistence. */ }
-      try { writeThemeCookie(theme) } catch { /* Optional persistence. */ }
+      try {
+        localStorage.setItem(THEME_KEY, theme)
+      } catch {
+        /* Optional persistence. */
+      }
+      try {
+        writeThemeCookie(theme)
+      } catch {
+        /* Optional persistence. */
+      }
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#080a0c' : '#f0f5f7')
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#101115' : '#f7f7f2')
     const button = document.getElementById('theme-toggle')
     button?.setAttribute('aria-checked', String(theme === 'light'))
-    button?.setAttribute('title', theme === 'dark' ? 'Turn the lights on' : 'Turn the lights off')
+    button?.setAttribute(
+      'title',
+      theme === 'dark' ? 'Turn the lights on' : 'Turn the lights off',
+    )
   }
 
   function toggleTheme(sourceEl = null) {
@@ -50,9 +90,15 @@ interface Props { sticker?: boolean }
     const currentTheme = element.getAttribute('data-theme')
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark'
 
-    const supportsViewTransition = typeof document.startViewTransition === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const supportsViewTransition =
+      typeof document.startViewTransition === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    if (!supportsViewTransition || !sourceEl || !(sourceEl instanceof HTMLElement)) {
+    if (
+      !supportsViewTransition ||
+      !sourceEl ||
+      !(sourceEl instanceof HTMLElement)
+    ) {
       applyTheme(newTheme, true)
       return
     }
@@ -61,7 +107,10 @@ interface Props { sticker?: boolean }
     const rect = sourceEl.getBoundingClientRect()
     const x = rect.left + rect.width / 2
     const y = rect.top + rect.height / 2
-    const endRadius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    const endRadius = Math.hypot(
+      Math.max(x, innerWidth - x),
+      Math.max(y, innerHeight - y),
+    )
     element.style.setProperty('--theme-transition-x', `${x}px`)
     element.style.setProperty('--theme-transition-y', `${y}px`)
     element.style.setProperty('--theme-transition-radius', `${endRadius}px`)
@@ -75,11 +124,19 @@ interface Props { sticker?: boolean }
       element.style.removeProperty('--theme-transition-radius')
     }
     try {
-      const transition = document.startViewTransition(() => applyTheme(newTheme, true))
+      const transition = document.startViewTransition(() =>
+        applyTheme(newTheme, true),
+      )
       transition.finished.then(cleanup, cleanup)
-      transition.ready.then(() => {
-        nextRevealDirection = nextRevealDirection === 'expand' ? 'contract' : 'expand'
-      }, () => { /* A skipped animation still applies the theme. */ })
+      transition.ready.then(
+        () => {
+          nextRevealDirection =
+            nextRevealDirection === 'expand' ? 'contract' : 'expand'
+        },
+        () => {
+          /* A skipped animation still applies the theme. */
+        },
+      )
     } catch {
       cleanup()
       applyTheme(newTheme, true)

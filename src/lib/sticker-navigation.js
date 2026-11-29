@@ -149,7 +149,7 @@ export function initStickerNavigation(root) {
     const home = pathname === '/';
     const main = document.querySelector('main');
     const intro = document.querySelector('.hero-intro')?.getBoundingClientRect();
-    const content = document.querySelector('.endurance-panel, .about-page, .spotify-page, .songs-page, main .col-start-2') || main;
+    const content = document.querySelector('.journal-intro, .endurance-panel, .about-page, .spotify-page, .songs-page, main .col-start-2') || main;
     const contentBox = content?.getBoundingClientRect();
     const mainBox = main?.getBoundingClientRect();
     const itemWidth = (item) => Number.parseFloat(getComputedStyle(item).getPropertyValue('--sticker-size')) || 78;
@@ -203,7 +203,11 @@ export function initStickerNavigation(root) {
         }
         // Both article sidebars own their gutters. Keep only the top character there.
         if (id === 'minecraft' && subpostsVisible && contentBox) { put(item, Math.min(innerWidth - itemWidth(item) - 24, contentBox.right + 24), 8 - scrollY); return; }
-        if (id === 'minecraft' && !wide) { put(item, Math.max(146,innerWidth/2 - 39), 8 - scrollY); return; }
+        if (id === 'minecraft' && !wide) {
+          const slot = slots.find(el => el.dataset.mobileStickerSlot === 'minecraft' && el.getBoundingClientRect().width && el.getBoundingClientRect().height);
+          if (slot) { const box = slot.getBoundingClientRect(); put(item, box.left, box.top); }
+          return;
+        }
         if (wide && contentBox && mainBox) {
           const side = shownLeft.includes(item) ? shownLeft : shownRight.includes(item) ? shownRight : null;
           if (side) {

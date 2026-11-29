@@ -1,7 +1,4 @@
 ---
-import AvatarComponent from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
-import { Separator } from '@/components/ui/separator'
 import {
   getCombinedReadingTime,
   getSubpostCount,
@@ -12,14 +9,13 @@ import { formatDate, getBlogRoute } from '@/lib/utils'
 import { Icon } from 'astro-icon/components'
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
-import Link from './Link.astro'
 
 interface Props {
   entry: CollectionEntry<'blog'>
   sticker?: string
 }
 
-const { entry, sticker } = Astro.props
+const { entry } = Astro.props
 const formattedDate = formatDate(entry.data.date)
 const readTime = await getCombinedReadingTime(entry.id)
 const authors = await parseAuthors(entry.data.authors ?? [])
@@ -29,101 +25,65 @@ const runblogApiBaseUrl =
   import.meta.env.PUBLIC_RUNBLOG_API_BASE_URL || 'https://runny.russel.is-a.dev'
 ---
 
-<div
-  class="sk-paper-card hover:bg-muted/50 rounded-xl border p-4 transition-colors duration-300 ease-in-out"
+<article
+  class="journal-post"
   data-blog-view-card
   data-post-slug={postRoute}
   data-post-title={entry.data.title}
   data-views-api-base={runblogApiBaseUrl}
 >
-  <Link
-    href={`/${entry.collection}/${postRoute}`}
-    class="flex flex-col gap-4 sm:flex-row"
+  <time class="journal-post-date" datetime={entry.data.date.toISOString()}
+    >{formattedDate}</time
   >
-    {
-      entry.data.image && (
-        <div class="w-full sm:max-w-3xs sm:shrink-0">
-          <Image
-            src={entry.data.image}
-            alt={entry.data.title}
-            width={1200}
-            height={630}
-            class="object-cover"
-          />
-        </div>
-      )
-    }
-
-    <div class="grow blog-card-copy">
-      {sticker && <span class="mobile-sticker-slot post-sticker-corner" data-mobile-sticker-slot={sticker} aria-hidden="true"></span>}
-      <h3 class="mb-1 text-lg font-medium">{entry.data.title}</h3>
-      <p class="blog-card-description text-muted-foreground mb-2 text-sm">{entry.data.description}</p>
-
-      <div
-        class="text-muted-foreground mb-2 flex flex-wrap items-center gap-x-2 text-xs"
+  <div class="journal-post-copy">
+    <h3>
+      <a class="journal-post-main" href={`/${entry.collection}/${postRoute}`}
+        >{entry.data.title}</a>
+    </h3>
+    <p class="journal-post-description">{entry.data.description}</p>
+    <div class="journal-post-meta">
+      {authors.map((author) => <span>{author.name}</span>)}
+      <span>{readTime}</span>
+      <span class="hidden" data-blog-view-separator aria-hidden="true">·</span>
+      <span class="hidden items-center gap-1" data-blog-view-meta
+        ><Icon name="lucide:eye" class="size-3" /><span data-blog-view-count
+        ></span></span
       >
-        {
-          authors.length > 0 && (
-            <>
-              {authors.map((author) => (
-                <div class="flex items-center gap-x-1.5">
-                  <AvatarComponent
-                    client:load
-                    src={author.avatar}
-                    alt={author.name}
-                    fallback={author.name[0]}
-                    className="size-5 rounded-full"
-                  />
-                  <span>{author.name}</span>
-                </div>
-              ))}
-              <Separator orientation="vertical" className="h-4!" />
-            </>
-          )
-        }
-        <span>{formattedDate}</span>
-        <Separator orientation="vertical" className="h-4!" />
-        <span>{readTime}</span>
-        <Separator
-          orientation="vertical"
-          className="h-4! hidden"
-          data-blog-view-separator
-        />
-        <span class="hidden items-center gap-1" data-blog-view-meta>
-          <Icon name="lucide:eye" class="size-3" />
-          <span data-blog-view-count></span>
-        </span>
-        {
-          subpostCount > 0 && (
-            <>
-              <Separator orientation="vertical" className="h-4!" />
-              <span class="flex items-center gap-1">
-                <Icon name="lucide:file-text" class="size-3" />
-                {subpostCount} subpost{subpostCount === 1 ? '' : 's'}
-              </span>
-            </>
-          )
-        }
-      </div>
-
       {
-        entry.data.tags && (
-          <div class="flex flex-wrap gap-2">
-            {entry.data.tags.map((tag) => (
-              <Badge variant="muted" className="flex items-center gap-x-1">
-                <Icon name="lucide:hash" class="size-3" />
-                {tag}
-              </Badge>
-            ))}
-          </div>
+        subpostCount > 0 && (
+          <span>
+            {subpostCount} subpost{subpostCount === 1 ? '' : 's'}
+          </span>
         )
       }
     </div>
-  </Link>
-</div>
+    {
+      entry.data.tags && (
+        <div class="journal-post-tags">
+          {entry.data.tags.map((tag) => (
+            <span>#{tag}</span>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  {
+    entry.data.image && (
+      <Image
+        src={entry.data.image}
+        alt=""
+        width={320}
+        height={210}
+        class="journal-post-image"
+      />
+    )
+  }
+</article>
 
 <script>
-  if (document.documentElement.dataset.blogViewCardsHydratorInitialized !== '1') {
+  if (
+    document.documentElement.dataset.blogViewCardsHydratorInitialized !== '1'
+  ) {
     document.documentElement.dataset.blogViewCardsHydratorInitialized = '1'
 
     const updateCardViews = async () => {
@@ -196,15 +156,3 @@ const runblogApiBaseUrl =
     updateCardViews()
   }
 </script>
-
-<style>
-  .blog-card-description {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-    line-height: 1.5;
-    min-height: 4.5em;
-    overflow-wrap: anywhere;
-  }
-</style>

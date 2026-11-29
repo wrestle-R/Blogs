@@ -24,7 +24,7 @@ import Favicons from './Favicons.astro'
     content="telephone=no,date=no,address=no,email=no,url=no"
   />
 
-  <meta name="theme-color" content="#f0f5f7" />
+  <meta name="theme-color" content="#f7f7f2" />
 
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link
@@ -48,7 +48,7 @@ import Favicons from './Favicons.astro'
       }
       if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#080a0c' : '#f0f5f7');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101115' : '#f7f7f2');
     })();
   </script>
   <ClientRouter />

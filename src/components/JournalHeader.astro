@@ -1,0 +1,60 @@
+---
+import ThemeToggle from './ThemeToggle.astro'
+const local = ['localhost', '127.0.0.1', '::1'].includes(Astro.url.hostname)
+const portfolio = local
+  ? 'http://localhost:5173'
+  : 'https://russeldanielpaul.is-a.dev'
+const pathname = Astro.url.pathname
+---
+
+<header class="journal-header">
+  <a class="journal-mark" href="/" aria-label="Russel’s blog home"
+    >rdp<span>_</span><small>journal</small></a
+  >
+  <nav aria-label="Main navigation">
+    <a
+      href="/blog"
+      aria-current={pathname.startsWith('/blog') ? 'page' : undefined}
+      >archive</a
+    >
+    <a
+      class="journal-desktop-link"
+      href="/about"
+      aria-current={pathname === '/about' ? 'page' : undefined}>about</a
+    >
+    <a href={portfolio} target="_blank" rel="noopener noreferrer">portfolio</a>
+    <details class="journal-more">
+      <summary>more</summary>
+      <div class="journal-menu">
+        <a href="/about">About me</a><a href="/spotify">Listening corner</a><a
+          href="/songs">Songbook</a
+        ><a href="/guitar">Guitar room</a>
+        <a
+          href="https://minecraft.russel.is-a.dev"
+          target="_blank"
+          rel="noopener noreferrer">Minecraft</a
+        ><a href="/wallpapers">Wallpapers</a><a href="/rss.xml">RSS feed</a>
+      </div>
+    </details>
+  </nav>
+  <ThemeToggle />
+</header>
+<script>
+  document.addEventListener('click', (event) => {
+    document
+      .querySelectorAll<HTMLDetailsElement>('.journal-more[open]')
+      .forEach((menu) => {
+        if (event.target instanceof Node && !menu.contains(event.target))
+          menu.open = false
+      })
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape')
+      document
+        .querySelectorAll<HTMLDetailsElement>('.journal-more[open]')
+        .forEach((menu) => {
+          menu.open = false
+          menu.querySelector('summary')?.focus()
+        })
+  })
+</script>

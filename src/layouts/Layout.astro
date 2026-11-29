@@ -2,22 +2,23 @@
 import '@/styles/global.css'
 import '@/styles/typography.css'
 import '@/styles/tactile-theme.css'
+import '@/styles/journal.css'
 import Footer from '@/components/Footer.astro'
 import Head from '@/components/Head.astro'
 import { SITE } from '@/consts'
 import { cn } from '@/lib/utils'
 
 import StickerNavigation from '@/components/StickerNavigation.astro'
-import ThemeToggle from '@/components/ThemeToggle.astro'
+import JournalHeader from '@/components/JournalHeader.astro'
 interface Props {
   class?: string
   compact?: boolean
 }
 
 const { class: className, compact = false } = Astro.props
-const hasReadingTools = Astro.slots.has('subposts-navigation') || Astro.slots.has('table-of-contents')
+const hasReadingTools =
+  Astro.slots.has('subposts-navigation') || Astro.slots.has('table-of-contents')
 ---
-
 
 <!doctype html>
 <html
@@ -27,57 +28,74 @@ const hasReadingTools = Astro.slots.has('subposts-navigation') || Astro.slots.ha
   <Head>
     <slot name="head" />
   </Head>
-  <body class="relative flex h-fit min-h-screen flex-col gap-y-6 font-sans">
+  <body
+    class="journal-site relative flex h-fit min-h-screen flex-col gap-y-6 font-sans"
+  >
     <div class="blog-silt-background" aria-hidden="true"></div>
     <a class="skip-to-content" href="#main-content">Skip to content</a>
-    <StickerNavigation hideTheme={hasReadingTools} />
-    {hasReadingTools && (
-      <div class="blog-reading-tools">
-        <div class="blog-reading-sections">
-          <slot name="subposts-navigation" />
-          <slot name="table-of-contents" />
+    <JournalHeader />
+    <StickerNavigation hideTheme masthead />
+    {
+      hasReadingTools && (
+        <div class="blog-reading-tools">
+          <div class="blog-reading-sections">
+            <slot name="subposts-navigation" />
+            <slot name="table-of-contents" />
+          </div>
         </div>
-        <div class="blog-reading-theme"><ThemeToggle /></div>
-      </div>
-    )}
+      )
+    }
     <main
       id="main-content"
       tabindex="-1"
-      class={cn('w-full mx-auto flex flex-col gap-y-6 px-4', !compact && 'grow', className)}
+      class={cn(
+        'w-full mx-auto flex flex-col gap-y-6 px-4',
+        !compact && 'grow',
+        className,
+      )}
     >
       <slot />
     </main>
     <Footer />
     <script is:inline>
-      (() => {
-        const attributionLine = "Copied from Russel's Blog";
+      ;(() => {
+        const attributionLine = "Copied from Russel's Blog"
 
         document.addEventListener('copy', (event) => {
-          const selection = window.getSelection();
-          if (!selection || selection.isCollapsed) return;
-          const anchor = selection.anchorNode?.parentElement;
-          const focus = selection.focusNode?.parentElement;
-          const article = anchor?.closest('.blog-post-content');
-          if (!article || focus?.closest('.blog-post-content') !== article) return;
-          if (event.target instanceof Element && event.target.closest('input, textarea, [contenteditable]')) return;
-          if (anchor.closest('pre, code') || focus.closest('pre, code')) return;
+          const selection = window.getSelection()
+          if (!selection || selection.isCollapsed) return
+          const anchor = selection.anchorNode?.parentElement
+          const focus = selection.focusNode?.parentElement
+          const article = anchor?.closest('.blog-post-content')
+          if (!article || focus?.closest('.blog-post-content') !== article)
+            return
+          if (
+            event.target instanceof Element &&
+            event.target.closest('input, textarea, [contenteditable]')
+          )
+            return
+          if (anchor.closest('pre, code') || focus.closest('pre, code')) return
           // Preserve selections spanning code blocks, including indentation and newlines.
-          if (selection.getRangeAt(0).cloneContents().querySelector('pre, code')) return;
-          const selectedText = selection.toString();
+          if (
+            selection.getRangeAt(0).cloneContents().querySelector('pre, code')
+          )
+            return
+          const selectedText = selection.toString()
 
           if (!selectedText || !event.clipboardData) {
-            return;
+            return
           }
 
           const textWithAttribution = selectedText.endsWith(attributionLine)
             ? selectedText
-            : `${selectedText}\n\n${attributionLine}`;
+            : `${selectedText}\n\n${attributionLine}`
 
-          event.preventDefault();
-          event.clipboardData.setData('text/plain', textWithAttribution);
-        });
-      })();
+          event.preventDefault()
+          event.clipboardData.setData('text/plain', textWithAttribution)
+        })
+      })()
     </script>
-    <script is:inline defer src="https://admin-rdp.vercel.app/tracker.js"></script>
+    <script is:inline defer src="https://admin-rdp.vercel.app/tracker.js"
+    ></script>
   </body>
 </html>

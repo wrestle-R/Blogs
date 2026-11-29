@@ -18,33 +18,57 @@ export async function getStaticPaths({
 
 const { page } = Astro.props
 
-const myPosts = page.data.filter((post: any) => post.data.authors?.includes('russel'))
+const myPosts = page.data.filter((post: any) =>
+  post.data.authors?.includes('russel'),
+)
 const myPostsByYear = groupPostsByYear(myPosts)
-const myYears = Object.keys(myPostsByYear).sort((a, b) => parseInt(b) - parseInt(a))
+const myYears = Object.keys(myPostsByYear).sort(
+  (a, b) => parseInt(b) - parseInt(a),
+)
 
-const mobilePostStickers = [undefined, 'music', 'about', 'constellation', 'songbook']
+const mobilePostStickers = [
+  undefined,
+  'music',
+  'about',
+  'constellation',
+  'songbook',
+]
 ---
 
 <Layout class="max-w-4xl">
-  <PageHead slot="head" title={page.currentPage === 1 ? 'Blog' : `Blog · Page ${page.currentPage}`} />
-  <header class="archive-heading flex flex-wrap items-center justify-between gap-x-4 gap-y-1" data-return-navigation data-return-home-heading>
+  <PageHead
+    slot="head"
+    title={page.currentPage === 1 ? 'Blog' : `Blog · Page ${page.currentPage}`}
+  />
+  <header
+    class="archive-heading flex flex-wrap items-center justify-between gap-x-4 gap-y-1"
+    data-return-navigation
+    data-return-home-heading
+  >
     <h1 class="text-3xl font-semibold">All posts</h1>
-    <p class="text-sm text-muted-foreground">Page {page.currentPage} of {page.lastPage}</p>
+    <p class="text-muted-foreground text-sm">
+      Page {page.currentPage} of {page.lastPage}
+    </p>
   </header>
   <div class="post-list">
     <div class="flex flex-col gap-y-8">
-      {myYears.map((year) => (
-        <section class="flex flex-col gap-y-4">
-          <h2 class="font-medium">{year}</h2>
-          <ul class="flex flex-col gap-4">
-            {myPostsByYear[year].map((post) => (
-              <li>
-                <BlogCard entry={post} sticker={mobilePostStickers[myPosts.indexOf(post)]} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {
+        myYears.map((year) => (
+          <section class="flex flex-col gap-y-4">
+            <h2 class="journal-year">{year}</h2>
+            <ul class="journal-post-list">
+              {myPostsByYear[year].map((post) => (
+                <li>
+                  <BlogCard
+                    entry={post}
+                    sticker={mobilePostStickers[myPosts.indexOf(post)]}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
     </div>
   </div>
 
@@ -57,5 +81,7 @@ const mobilePostStickers = [undefined, 'music', 'about', 'constellation', 'songb
 </Layout>
 
 <style>
-  .archive-heading { min-height: 64px; }
+  .archive-heading {
+    min-height: 64px;
+  }
 </style>
