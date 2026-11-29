@@ -6,3 +6,5 @@
 .pond-fish { display: block; width: 160px; height: 88px; }
 .pond-text-clear { text-shadow: 0 0 2px var(--background), 0 0 3px var(--background); }
 @media print { .portfolio-pond { display: none; } }
+
+.portfolio-pond:not([data-ready='true']) { visibility: hidden; }

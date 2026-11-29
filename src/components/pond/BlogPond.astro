@@ -8,6 +8,7 @@ import './blog-pond.css'
 </div>
 
 <script>
+  import { schedulePondStart } from './pond-start.js'
   import { createPondScene } from './pond-scene.js'
 
   let currentRoot: HTMLElement | null = null
@@ -20,14 +21,18 @@ import './blog-pond.css'
     currentRoot = root
     if (!root) return
     let disposed = false
+    let cancelStart = () => {}
     let scene: ReturnType<typeof createPondScene> | undefined
     const image = new Image()
     image.src = '/pond/claude-koi.png'
     void image.decode().then(() => {
-      if (!disposed) scene = createPondScene(root, image)
+      if (!disposed) cancelStart = schedulePondStart(root, () => {
+        if (!disposed) scene = createPondScene(root, image)
+      })
     }).catch(() => { /* Keep the static dots when artwork is unavailable. */ })
     cleanup = () => {
       disposed = true
+      cancelStart()
       scene?.destroy()
       currentRoot = null
     }

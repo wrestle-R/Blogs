@@ -33,7 +33,7 @@ export function createPondScene(root, image) {
     const temperament = temperaments[index];
     node.dataset.personality = temperament.name;
     return { node, canvas, context: canvas.getContext('2d'), sprite, temperament,
-      x: width * [.73, .25][index], y: null, band: index, top: 0, bottom: height,
+      x: width * [.73, .25][index], y: null, band: index, top: 0, bottom: height, entering: true, entryProgress: 0,
       angle: [2.8, -.55][index], turnRate: 0,
       cruise: temperament.cruise, speed: [20, 24][index],
       size: [1, .88][index], phase: random(0, TAU), seed: random(0, 100),
@@ -64,12 +64,14 @@ export function createPondScene(root, image) {
       f.top = (f.band === 0 ? readingTop : split) + 48;
       f.bottom = (f.band === 0 ? split : height) - 48;
       if (f.y === null) {
-        f.y = f.top;
-        f.x = width > 1200 ? (f.band === 0 ? reading.right - origin.left + 70 : reading.left - origin.left - 70) : f.x;
-        f.goalY = f.y + 120;
+        f.y = (f.top + f.bottom) / 2;
+        f.x = f.band === 0 ? -100 : width + 100;
+        f.goalY = f.y;
+        f.angle = f.band === 0 ? 0 : Math.PI;
+        if (motion.matches) { f.entering = false; f.x = f.band === 0 ? 100 : width - 100; }
       }
       f.goalY = clamp(f.goalY, f.top, f.bottom);
-      f.x = clamp(f.x * width / oldWidth, 48, width - 48);
+      f.x = f.entering ? f.x * width / oldWidth : clamp(f.x * width / oldWidth, 48, width - 48);
       f.goalX = clamp(f.goalX * width / oldWidth, 55, width - 55);
       f.y = clamp(f.y, f.top, f.bottom);
       if (f.canvas.width !== 160 * dpr) { f.canvas.width = 160 * dpr; f.canvas.height = 88 * dpr; }
@@ -100,6 +102,15 @@ export function createPondScene(root, image) {
   }
 
   function updateFish(f, dt) {
+    if (f.entering) {
+      f.entryProgress = Math.min(1, f.entryProgress + dt / 2);
+      const glide = 1 - (1 - f.entryProgress) ** 3;
+      f.x = f.band === 0 ? -100 + 200 * glide : width + 100 - 200 * glide;
+      f.phase += dt * TAU;
+      f.finPhase += dt * TAU;
+      if (f.entryProgress === 1) f.entering = false;
+      return;
+    }
     const personality = f.temperament;
     if (time > f.moodUntil) {
       const choice = Math.random();
@@ -304,7 +315,7 @@ export function createPondScene(root, image) {
       window.removeEventListener('pointerdown', onDown); window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
       window.removeEventListener('blur', clearPointers); document.removeEventListener('visibilitychange', onVisibility);
-      motion.removeEventListener('change', onMotion); notebook.classList.remove('pond-active');
+      motion.removeEventListener('change', onMotion); notebook.classList.remove('pond-active'); delete root.dataset.ready;
     },
   };
 }

@@ -18,6 +18,7 @@ interface Props {
 }
 
 const { class: className, compact = false } = Astro.props
+const showPond = !className?.split(/\s+/).includes('blog-post-main')
 const hasReadingTools =
   Astro.slots.has('subposts-navigation') || Astro.slots.has('table-of-contents')
 ---
@@ -34,7 +35,7 @@ const hasReadingTools =
     class="journal-site relative flex h-fit min-h-screen flex-col gap-y-6 font-sans"
   >
     <div class="blog-silt-background" aria-hidden="true"></div>
-    <BlogPond />
+    {showPond && <BlogPond />}
     <a class="skip-to-content" href="#main-content">Skip to content</a>
     <script>
       import '@/lib/document-intro'
