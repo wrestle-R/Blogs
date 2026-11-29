@@ -32,8 +32,10 @@ const nameMarkup = ['russel ', 'daniel ', 'paul']
 </div>
 
 <script>
+  import { claimDocumentIntro } from '@/lib/document-intro'
   let cleanup = () => {}
   document.addEventListener('astro:page-load', () => {
+    if (!claimDocumentIntro()) return
     const intro = document.querySelector<HTMLElement>('[data-journal-intro]')
     const logo = document.querySelector<HTMLElement>('.journal-mark')
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
