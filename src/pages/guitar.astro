@@ -4,21 +4,24 @@ import PageHead from '@/components/PageHead.astro'
 import VirtualGuitar from '@/components/VirtualGuitar.astro'
 import { QUIZ_LENGTH } from '@/lib/guitar-quiz'
 import '@/styles/guitar-room.css'
+import '@/styles/guitar-room-refresh.css'
 ---
 <Layout class="max-w-4xl">
-  <PageHead slot="head" title="Name that tune" description="Seven songs, one virtual guitar. Listen to a little riff and see how many you recognise." />
+  <PageHead slot="head" title="Guitar room" description="Play the virtual guitar, or try recognising seven little riffs." />
   <div class="guitar-quiz" data-guitar-quiz>
-    <header class="quiz-heading">
-      <div data-return-navigation class="quiz-home-slot"></div>
-      <div class="quiz-heading-copy"><h1 id="guitar-page-title">Name that tune</h1></div>
+    <header class="quiz-heading room-heading">
+      <div class="quiz-heading-copy"><h1 id="guitar-page-title">Guitar room</h1><p>A few strings. A little time to yourself.</p></div>
+      <img class="room-pick" src="/charms/guitar-pick.svg" alt="" width="72" height="82" />
     </header>
+    <section class="room-instrument" aria-labelledby="room-play-title">
+      <div class="room-instrument-heading"><div><h2 id="room-play-title">Play a little</h2><p>Tap a string, find a note, see where it goes.</p></div><button type="button" class="room-notes" data-room-notes aria-pressed="false">Show notes</button></div>
+      <div class="room-fretboard"><VirtualGuitar studio /></div>
+      <p class="room-audio-status" data-room-status role="status"></p>
+      <div class="room-instrument-foot"><span>Standard tuning <span aria-hidden="true">/</span> E A D G B e</span><span>Arrow keys to move. Enter to play.</span></div>
+    </section>
     <div class="quiz-paper">
     <section data-quiz-intro class="quiz-intro">
-      <div class="quiz-intro-copy"><h2>Know the riff?</h2><p>Listen to a little guitar riff.<br/>Then pick the song.</p></div>
-      <div class="quiz-intro-instrument">
-        <div class="intro-strings" aria-hidden="true">{Array.from({length:6},(_,i)=><span style={`--gauge:${2.5-i*.3}px`}></span>)}<i></i><i></i><i></i></div>
-        <div class="sticker-inline quiz-pick-sticker" data-sticker-id="quiz-pick" data-sticker-inline><button type="button" class="quiz-pick" aria-label="Guitar pick" title="Guitar pick"><img src="/charms/guitar-pick.svg" alt="" width="180" height="204" draggable="false" /></button></div>
-      </div>
+      <div class="quiz-intro-copy"><h2>Name that tune</h2><p>Know it from the first few notes?<br />Seven little riffs. Pick the song.</p></div>
       <div class="quiz-intro-action"><button class="quiz-primary quiz-start" data-quiz-start><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m6 3 11 7-11 7Z" fill="currentColor"/></svg>Let's play</button><span>7 riffs <i>·</i> 4 choices</span></div>
       <small>Replay whenever u need. Score first, speed breaks ties.</small>
       <p data-quiz-start-status role="status"></p>
@@ -27,7 +30,6 @@ import '@/styles/guitar-room.css'
       <div class="quiz-meta"><span data-quiz-counter>01 / {String(QUIZ_LENGTH).padStart(2,'0')}</span><span data-quiz-points>0 correct</span></div>
       <div class="quiz-steps" aria-hidden="true">{Array.from({length:QUIZ_LENGTH},()=> <span></span>)}</div>
       <div class="quiz-playback"><button class="quiz-primary" data-quiz-play>▶ Play the riff</button><p data-guitar-status role="status">Listen, then pick the song.</p></div>
-      <div class="quiz-guitar"><VirtualGuitar studio /></div>
       <div class="quiz-pocket" aria-label="Notes played on each guitar string"><div class="pocket-strings">{['E','A','D','G','B','e'].map((name,i)=><div class="pocket-string" style={`--gauge:${3-i*.35}px`}><span class="pocket-tuning">{name}</span><span class="pocket-wire"></span><span class="pocket-note" data-pocket-note></span></div>)}</div></div>
       <h2 class="quiz-question" tabindex="-1">What song is it?</h2>
       <div class="quiz-answers" data-quiz-answers></div>
@@ -43,7 +45,6 @@ import '@/styles/guitar-room.css'
     </section>
     </div>
     <div class="quiz-loading" data-quiz-loading role="status" hidden><span class="music-loader" aria-hidden="true">{Array.from({length:5},(_,i)=><i style={`--beat:${i}`}></i>)}</span><span data-quiz-loading-text>Tuning up…</span></div>
-    <aside class="quiz-orientation" data-quiz-orientation role="status" hidden><svg viewBox="0 0 28 20" width="28" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="24" height="16" rx="3"/><path d="M22 8v4"/></svg><span>Turn sideways to see the guitar.</span></aside>
     <noscript>This quiz needs JavaScript to play the guitar and keep score.</noscript>
   </div>
 </Layout>
@@ -56,6 +57,8 @@ import '@/styles/guitar-room.css'
     const page=document.querySelector<HTMLElement>('[data-guitar-quiz]')
     if(!page)return
     const controller=new AbortController(),{signal}=controller
+    const notes=page.querySelector<HTMLButtonElement>('[data-room-notes]')!
+    notes.addEventListener('click',()=>{const shown=notes.getAttribute('aria-pressed')!=='true';notes.setAttribute('aria-pressed',String(shown));notes.textContent=shown?'Hide notes':'Show notes';page.querySelector('[data-guitar]')?.classList.toggle('show-note-labels',shown)},{signal})
     const get=<T extends HTMLElement=HTMLElement>(name:string)=>page.querySelector<T>(`[data-${name}]`)!
     const instrument=get('guitar'),intro=get('quiz-intro'),round=get('quiz-round'),results=get('quiz-results')
     const play=get<HTMLButtonElement>('quiz-play'),next=get<HTMLButtonElement>('quiz-next'),startButton=get<HTMLButtonElement>('quiz-start')
@@ -166,8 +169,7 @@ import '@/styles/guitar-room.css'
       try {
         const session=await action(()=>prepareRun())
         if(signal.aborted||token!==generation)return
-        preparedRun=undefined;runId=session.runId;score=0;comparison=null;intro.hidden=true;results.hidden=true;round.hidden=false;showQuestion(session.question);play.focus();playAudio()
-        if(matchMedia('(max-width:767px) and (orientation:portrait)').matches){get('quiz-orientation').hidden=false;clearTimeout(orientationTimer);orientationTimer=setTimeout(()=>{get('quiz-orientation').hidden=true},3500)}
+        preparedRun=undefined;runId=session.runId;score=0;comparison=null;intro.hidden=true;results.hidden=true;round.hidden=false;page!.dataset.playing='true';notes.disabled=true;notes.setAttribute('aria-pressed','false');notes.textContent='Show notes';instrument.classList.remove('show-note-labels');showQuestion(session.question);play.focus();playAudio()
       } catch {if(!signal.aborted&&token===generation)get('quiz-start-status').textContent="Couldn't reach the quiz. Please try again."}
       finally {if(token===generation){busy=false;startButton.disabled=false;if(instrument.dataset.riffState!=='starting')loading(null)}}
     }
@@ -175,6 +177,7 @@ import '@/styles/guitar-room.css'
     play.addEventListener('click',playAudio,{signal})
     instrument.addEventListener('guitar:state',event=>{
       const state=(event as CustomEvent<string>).detail
+      if(round.hidden){get('room-status').textContent=state==='error'?'Sound unavailable. Tap a string to try again.':'';return}
       play.disabled=busy||answered||state==='playing'||state==='starting';play.textContent=state==='starting'?'Tuning up…':state==='playing'?'♫ Playing…':heard?'↻ Replay':'▶ Play the riff'
       if(state==='starting')loading('Getting the strings ready…')
       if(state==='playing'){loading(null);heard=true;if(upcoming)preload(upcoming.songId);if(activated&&!answered&&!busy)answers.querySelectorAll<HTMLButtonElement>('[data-answer]').forEach(b=>b.disabled=false)}
@@ -192,7 +195,7 @@ import '@/styles/guitar-room.css'
       if(!answered||busy)return
       clearAdvance();get('quiz-advance-note').textContent=''
       if(current.number===QUIZ_LENGTH){
-        stopAudio();round.hidden=true;results.hidden=false;get('quiz-summary').textContent=`${score} / ${QUIZ_LENGTH} correct`
+        stopAudio();round.hidden=true;results.hidden=false;delete page!.dataset.playing;notes.disabled=false;get('quiz-summary').textContent=`${score} / ${QUIZ_LENGTH} correct`
         get('quiz-percentile').textContent=comparison?.percentile===null||!comparison?'Quiz completed':`${ordinal(comparison.percentile)} percentile`
         get('quiz-result-note').textContent='Correct answers come first. Faster answers break ties.'
         get('quiz-completed').textContent=`${Math.max(8,(comparison?.previousRuns??0)+1).toLocaleString()} plays completed`
